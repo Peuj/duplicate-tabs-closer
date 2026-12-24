@@ -95,6 +95,11 @@ const loadPopupEvents = () => {
     saveOption("titleSimilarityThreshold", val, true);
   });
 
+  const ignoredQueryParametersEl = document.getElementById("ignoredQueryParameters");
+  if (ignoredQueryParametersEl) ignoredQueryParametersEl.addEventListener("change", function () {
+    saveOption("ignoredQueryParameters", this.value, true);
+  });
+
   /* Save whiteList settings */
   const whiteListAddBtn = document.getElementById("whiteListAdd");
   if (whiteListAddBtn) {
@@ -302,6 +307,11 @@ const setPanelOption = (details) => {
             inputEl.disabled = true;
         });
     }
+  }
+  else if (storedOption === "ignoredQueryParameters") {
+    const el = document.getElementById(storedOption);
+    if (el) el.value = value;
+    if (isLockedKey && el) el.disabled = true;
   }
   else {
     const el = document.getElementById(storedOption);

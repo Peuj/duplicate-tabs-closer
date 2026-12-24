@@ -217,6 +217,11 @@ const setPanelOptions = async () => {
         if (storedOption === "environment") {
             if (value === "chrome") getElements(".containerItem").forEach(el => el.classList.toggle("hidden", true));
         }
+        else if (storedOption === "ignoredQueryParameters") {
+            const el = document.getElementById(storedOption);
+            if (el) el.value = value;
+            if (isLockedKey && el) el.disabled = true;
+        }
         else if (storedOption === "urlRules") {
             const widgetEl = document.getElementById("urlRulesWidget");
             if (widgetEl) {
@@ -320,7 +325,7 @@ const updateTitleMatchModeDependents = (value) => {
 const updateUrlRulesSubtitleVisibility = () => {
     const subtitle = document.getElementById("urlRulesSubtitle");
     if (!subtitle) return;
-    const anyVisible = ["caseInsensitive", "ignore3w", "ignoreHashPart", "ignoreSearchPart", "ignorePathPart", "urlRulesWidget"].some(id => {
+    const anyVisible = ["caseInsensitive", "ignore3w", "ignoreHashPart", "ignoreSearchPart", "ignoredQueryParameters", "ignorePathPart", "urlRulesWidget"].some(id => {
         const el = document.getElementById(id);
         return el && !el.closest(".checkboxes").classList.contains("hidden");
     });
@@ -329,9 +334,9 @@ const updateUrlRulesSubtitleVisibility = () => {
 
 const applyPopupRuleVisibility = (storedOptions) => {
     const rules = [
-"caseInsensitive", "ignore3w", "ignoreHashPart", "ignoreSearchPart",
+        "caseInsensitive", "ignore3w", "ignoreHashPart", "ignoreSearchPart", "ignoredQueryParameters",
         "ignorePathPart", "titleMatchMode"
-];
+    ];
     rules.forEach(rule => {
         const visible = storedOptions[`${rule}_popup`] ? storedOptions[`${rule}_popup`].value : true;
         const el = document.getElementById(rule);
@@ -369,6 +374,11 @@ const handleMessage = (message) => {
     }
     if (message.action === "setStoredOption" && message.data.name === "titleMatchMode") {
         updateTitleMatchModeDependents(message.data.value);
+        resizeDuplicateTabsPanel();
+    }
+    if (message.action === "setStoredOption" && message.data.name === "ignoredQueryParameters") {
+        const el = document.getElementById("ignoredQueryParameters");
+        if (el) el.value = message.data.value;
         resizeDuplicateTabsPanel();
     }
     if (message.action === "setStoredOption" && message.data.name === "titleRegexRules") {
@@ -435,6 +445,11 @@ const loadListenerEvents = () => {
         const val = Math.min(100, Math.max(1, isNaN(parsed) ? 100 : parsed));
         this.value = val;
         saveOption("titleSimilarityThreshold", val, true);
+    });
+
+    const ignoredQueryParametersEl = document.getElementById("ignoredQueryParameters");
+    if (ignoredQueryParametersEl) ignoredQueryParametersEl.addEventListener("change", function () {
+        saveOption("ignoredQueryParameters", this.value, true);
     });
 
     /* Pause/resume monitoring */

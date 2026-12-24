@@ -757,6 +757,29 @@ select.form-control-xs {
     color: var(--dtc-section-title);
 }
 
+.ignored-query-parameters {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+}
+
+.ignored-query-parameters > div {
+    flex: 1;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ignored-query-parameters label {
+    white-space: nowrap;
+}
+
+.ignored-query-parameters .form-control-xs {
+    flex: 1;
+    min-width: 0;
+    padding-right: 4px;
+}
+
 /* ── URL rules widget ── */
 
 .url-rules-widget {

@@ -37,6 +37,9 @@ const defaultOptions = {
     ignoreSearchPart: {
         value: false
     },
+    ignoredQueryParameters: {
+        value: ""
+    },
     ignorePathPart: {
         value: false
     },
@@ -68,6 +71,9 @@ const defaultOptions = {
         value: false
     },
     ignoreSearchPart_popup: {
+        value: false
+    },
+    ignoredQueryParameters_popup: {
         value: false
     },
     ignorePathPart_popup: {
@@ -201,6 +207,10 @@ const setOptions = (storedOptions) => {
     options.keepActiveTab = storedOptions.keepActiveTab.value;
     options.ignoreHashPart = storedOptions.ignoreHashPart.value;
     options.ignoreSearchPart = storedOptions.ignoreSearchPart.value;
+    options.ignoredQueryParameters = storedOptions.ignoredQueryParameters.value
+        .split(/[\s,]+/)
+        .map(parameter => parameter.trim())
+        .filter(Boolean);
     options.ignorePathPart = storedOptions.ignorePathPart.value;
     options.compareWithTitle = storedOptions.titleMatchMode.value === "T";
     options.requireTitleMatch = storedOptions.titleMatchMode.value === "U";
