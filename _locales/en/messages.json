@@ -71,6 +71,14 @@
     "message": "Ignore query parameters in URL (search part)",
     "description": "Ignore query parameters (search/query string, everything after ?) in URL"
   },
+  "ignoredQueryParameters": {
+    "message": "Ignore specific query parameters",
+    "description": "Label for the list of query parameter names to ignore"
+  },
+  "ignoredQueryParametersTooltip": {
+    "message": "Enter parameter names separated by commas or spaces. A trailing * matches parameter-name prefixes, for example utm_*.",
+    "description": "Help for the list of query parameter names to ignore"
+  },
   "ignorePathPart": {
     "message": "Ignore path part in URL (domain only)",
     "description": "Ignore path part in URL - matches all pages on the same domain"

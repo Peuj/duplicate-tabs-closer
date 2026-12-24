@@ -56,6 +56,13 @@ const getMatchingURL = (url) => {
 	if (normRules.length > 0) {
 		matchingURL = applyNormalizationRules(matchingURL, normRules);
 	}
+	if (options.ignoredQueryParameters.length > 0) {
+		const uri = new URL(matchingURL);
+		[...uri.searchParams.keys()]
+			.filter(name => _matchesParam(name, options.ignoredQueryParameters))
+			.forEach(name => uri.searchParams.delete(name));
+		matchingURL = uri.href;
+	}
 	if (options.ignorePathPart) {
 		if (isValidURL(matchingURL)) {
 			const uri = new URL(matchingURL);
@@ -83,7 +90,7 @@ const getMatchingURL = (url) => {
 };
 
 const getMatchPatternURL = (url) => {
-	if (options.urlRules.some(r => r.type === "hostname" || r.type === "url" || r.type === "pathdepth" || r.type === "stripparams" || r.type === "keepparams")) return null;
+	if (options.ignoredQueryParameters.length > 0 || options.urlRules.some(r => r.type === "hostname" || r.type === "url" || r.type === "pathdepth" || r.type === "stripparams" || r.type === "keepparams")) return null;
 	let urlPattern = null;
 	if (isValidURL(url)) {
 		const uri = new URL(url);
